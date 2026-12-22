@@ -300,6 +300,12 @@ export const experiences: Experience[] = [
         how: "Engaged the community through live demos and real-time Q&A, making advanced topics approachable.",
       },
       {
+        title: "Podcast Hosting",
+        why: "Cloud-native topics land better in conversation than in documentation, and the community needed someone to run the show.",
+        what: "Hosted Kubesimplify podcast episodes on building ksctl (now kli), learning to program and build software, a step-by-step Go tutorial covering real-world programming paradigms, and what to expect from open-source work.",
+        how: "Recorded and published the conversations for the Kubesimplify audience, alongside the community blog writeups.",
+      },
+      {
         title: "Open Source Maintenance",
         why: "The CNCF ecosystem needed reliable, community-maintained tooling for Kubernetes workflows.",
         what: "Maintained and improved Ksctl, contributing to CNCF-aligned open-source tooling.",

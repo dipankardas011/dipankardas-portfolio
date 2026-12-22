@@ -546,6 +546,19 @@ body::before {
   box-shadow: 0 10px 24px -12px rgba(26,26,26,0.35);
   overflow-x: auto;
 }
+/* Mermaid blocks are rendered SVGs, not code — drop the dark code-block chrome.
+   Without this, .prose pre's !important ink background wins over the
+   transparent background astro-mermaid injects, and the diagram gets the
+   black code-block backdrop while the zoomed clone (a bare <svg>) looks right. */
+.prose pre.mermaid {
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0;
+  box-shadow: none !important;
+  padding: 0 !important;
+  overflow: visible;
+}
+
 .prose pre code {
   background: transparent !important;
   border: none !important;

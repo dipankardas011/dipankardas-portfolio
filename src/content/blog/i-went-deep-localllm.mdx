@@ -15,6 +15,19 @@ I pulled Qwen 3.5 9B through Ollama, typed `ollama run qwen3.5:9b`, and it just 
 
 I spent the last few weeks falling down this rabbit hole. Here's what I learned — and what those acronyms actually mean for whether a model will run well on *your* machine.
 
+```mermaid
+flowchart TD
+    A["Model on HuggingFace"] --> B{"Which format?"}
+    B -->|safetensors| C["vLLM"]
+    B -->|GGUF| D["llama.cpp · Ollama · LM Studio"]
+    C --> E["VRAM = weights + KV cache + compute overhead"]
+    D --> E
+    E --> F{"Does it fit?"}
+    F -->|yes| G["Run it"]
+    F -->|no| H["Quantize: FP16 → Q8 → Q5_K_M → Q4_K_M"]
+    H --> E
+```
+
 ---
 
 ## It Started with "Opus 4.6 For Free" 😆
